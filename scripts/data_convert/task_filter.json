@@ -1,0 +1,120 @@
+{
+    "_notes": {
+        "conversion_meta": "OpenPI 转换记录。episodes 是保留列表，excluded_episodes 跳过",
+        "h5_roots": "在这些目录下按相对路径或 episode_id 查找 trajectory.hdf5",
+        "lerobot_dir": "对应的 OpenPI LeRobot 数据集。若含 action_quality，转换时一并写入",
+        "usage": "python scripts/data_convert/convert_from_conversion_meta.py --task <task>"
+    },
+    "tighten_radar_head_aviation_connector_cropped": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/tighten_radar_head_aviation_connector_cropped/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/tighten_radar_head_aviation_connector_cropped/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness_ZS"
+        ]
+    },
+    "insert_chip_into_baseboard": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/insert_chip_into_baseboard_image_crop/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/insert_chip_into_baseboard_image_crop",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2.5_dualArm-gripper-3cameras_50/insert_chip_realigned",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2.5_dualArm-gripper-3cameras_50/insert_chip_subtask1_realigned",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2.5_dualArm-gripper-3cameras_50/insert_chip_subtask2_realigned",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2.5_dualArm-gripper-3cameras_50/insert_chip_ZS_realigned"
+        ]
+    },
+    "assemble_bearings": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/assemble_bearings/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/assemble_bearings/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_ZS"
+        ]
+    },
+    "assemble_bearings_subtask1_first20s": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/assemble_bearings_subtask1/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/assemble_bearings_subtask1_first20s/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1_ZS"
+        ]
+    },
+    "press_fitting_of_head_plastic_bearing": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_of_head_plastic_bearing/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_of_head_plastic_bearing/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_ZS"
+        ]
+    },
+    "press_fitting_of_head_plastic_bearing_subtask1_first20s": {
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_of_head_plastic_bearing_subtask1/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_of_head_plastic_bearing_subtask1_first20s/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_ZS"
+        ]
+    },
+    "press_fitting_the_head_cross_roller_bearing":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1_ZS",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1"
+        ]
+    },
+    "press_fitting_the_head_cross_roller_bearing_subtask1_first15s":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing_subtask1/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing_subtask1_first15s/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1_ZS"
+        ]
+    },
+    "install_handle":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_ZS"
+        ]
+    },
+    "install_handle_1123_1208":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_1123_1208/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_1123_1208/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle",
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_ZS"
+        ]
+    },
+    "install_handle_v3":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_v3"
+        ]
+    },
+    "install_handle_v3_subtask1":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3_subtask1/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3_subtask1/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_v3_subtask1"
+        ]
+    },
+    "install_handle_v3_subtask2":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3_subtask2/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/install_handle_v3_subtask2/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_v3_subtask2"
+        ]
+    }
+}

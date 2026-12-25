@@ -1,0 +1,16 @@
+task: plug_cables
+task_description: insert and secure the cable connector into its socket inside the
+  device
+data_dir: /media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_477/plug_cables
+excluded_folders: []
+updated_at: '2026-12-22T18:45:49'
+num_episodes: 0
+summary:
+  success:
+    total: 0
+    qc: {}
+  fail:
+    total: 0
+    qc: {}
+excluded_summary: {}
+episodes: {}

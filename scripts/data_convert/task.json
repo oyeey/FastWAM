@@ -1,0 +1,304 @@
+{
+    "_notes": {
+        "data_root": "/media/eai-rl/datasets/pilot_plant_data/raw_data",
+        "fail_rule": "每个任务文件夹下按天组织（如 1031/、1102/），名字以 _fail 结尾的文件夹是失败片段，转换时跳过",
+        "data_sources": "多来源配置：来源名 -> {data_dir, excluded_folders}；与任务级 data_dir/excluded_folders 二选一，每个来源独立过滤",
+        "excluded_folders": "数据排除清单：episode 相对所在来源的路径任意一级文件夹名命中即被扫描/转换排除（精确匹配；xxx 的 _fail 变体是另一个文件夹名，需要排除时单独列出）",
+        "language_instruction": "hdf5 内的 metadata/language_instruction 全是占位符（test01 / 30-01），训练 prompt 一律用本文件的 task_description",
+        "camera_note": "prod2 机器人头部相机键为 camera_head；prod2.5 机器人（insert_chip）头部相机键为 camera_camera，转换时需兼容",
+        "episode_counts_date": "2026-11-04"
+    },
+    "assemble_bearings": {
+        "task_description": "assemble the metal ring onto the black circular part",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_193": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings",
+                "excluded_folders": [
+                    "tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029",
+                    "tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030",
+                    "1031",
+                    "1102",
+                    "1103"
+                ]
+            },
+            "prod2_193_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "tighten_radar_head_aviation_connector_cropped": {
+        "task_description": "Securely screw the aviation connector harness onto the radar head.",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_435": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness",
+                "excluded_folders": [
+                    "tienyi_prod2_dualArm-gripper-3cameras_435_tightly-screw-the-radar-head-aviation-connector-harness_20261029",
+                    "tienyi_prod2_dualArm-gripper-3cameras_435_tightly-screw-the-radar-head-aviation-connector-harness_20261029_fail",
+                    "tienyi_prod2_dualArm-gripper-3cameras_435_tightly-screw-the-radar-head-aviation-connector-harness_20261030",
+                    "tienyi_prod2_dualArm-gripper-3cameras_435_tightly-screw-the-radar-head-aviation-connector-harness_20261030_fail",
+                    "1031",
+                    "1031_fail",
+                    "1101",
+                    "1101_fail",
+                    "1102",
+                    "1102_fail",
+                    "1103",
+                    "1103_fail",
+                    "1103_2",
+                    "1103_2_fail",
+                    "1104_fail",
+                    "1104",
+                    "1105_fail",
+                    "1105",
+                    "1106_fail",
+                    "1106",
+                    "1107_fail",
+                    "1107",
+                    "1110_fail",
+                    "1111",
+                    "1111_fail",
+                    "1112_fail",
+                    "1112",
+                    "1113_fail",
+                    "1113",
+                    "1114",
+                    "1114_fail",
+                    "1115_fail",
+                    "1115",
+                    "1116_fail",
+                    "1117",
+                    "1117_fail",
+                    "1118",
+                    "1118_fail",
+                    "1119_fail",
+                    "1120_fail",
+                    "1121_fail",
+                    "1122_fail",
+                    "1123_fail",
+                    "1124_fail",
+                    "1125_fail",
+                    "1126_fail",
+                    "1208_fail"
+                ]
+            },
+            "prod2_435_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "tighten_radar_head_aviation_connector_analysis": {
+        "task_description": "Securely screw the aviation connector harness onto the radar head.",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_435": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness",
+                "excluded_folders": [
+                    "1212",
+                    "1213",
+                    "1214",
+                    "1215",
+                    "1216",
+                    "1217",
+                    "1208",
+                    "1208_fail",
+                    "1209_fail",
+                    "1210_fail",
+                    "1211_fail",
+                    "1212_fail",
+                    "1213_fail",
+                    "1214_fail",
+                    "1215_fail",
+                    "1216_fail",
+                    "1217_fail"
+                ]
+            },
+            "prod2_435_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness_ZS",
+                "excluded_folders": [
+                    "1212",
+                    "1213",
+                    "1214",
+                    "1215",
+                    "1216",
+                    "1217",
+                    "1208",
+                    "1208_fail",
+                    "1209_fail",
+                    "1210_fail",
+                    "1211_fail",
+                    "1212_fail",
+                    "1213_fail",
+                    "1214_fail",
+                    "1215_fail",
+                    "1216_fail",
+                    "1217_fail"
+                ]
+            }
+        }
+    },
+
+    "assemble_bearings_subtask1": {
+        "task_description": "assemble the metal ring onto the black circular part",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_193": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1",
+                "excluded_folders": [
+                ]
+            },
+            "prod2_193_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_subtask1_ZS",
+                "excluded_folders": [
+                ]
+            }
+        }
+    },
+    "press_fitting_of_head_plastic_bearing": {
+        "task_description": "press the plastic bearing into the head assembly",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_394": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing",
+                "excluded_folders": [
+                    "1114",
+                    "1115",
+                    "1116"
+                ]
+            },
+            "prod2_394_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "press_fitting_of_head_plastic_bearing_subtask1": {
+        "task_description": "press the plastic bearing into the head assembly",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_394": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1",
+                "excluded_folders": []
+            },
+            "prod2_394_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_394/press-fitting-of-head-plastic-bearing_subtask1_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "press_fitting_the_head_cross_roller_bearing": {
+        "task_description": "Pick up the black motor cover and place it in the center of the table. Pick up the silver bearing, place it upright onto the cover, and press it into the hole. Then move the assembly into the press machine and press it firmly. Finally, place the pressed cover into the blue box on the right.",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_134": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing",
+                "excluded_folders": []
+            },
+            "prod2_134_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "press_fitting_the_head_cross_roller_bearing_subtask1_first15s": {
+        "task_description": "Pick up the black motor cover and place it in the center of the table. Pick up the silver bearing, place it upright onto the cover, and press it into the hole. Then move the assembly into the press machine and press it firmly. Finally, place the pressed cover into the blue box on the right.",
+        "robot_platform": "tienyi_prod2",
+        "data_sources": {
+            "prod2_134": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1",
+                "excluded_folders": []
+            },
+            "prod2_134_ZS": {
+                "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1_ZS",
+                "excluded_folders": []
+            }
+        }
+    },
+    "plug_cables": {
+        "task_description": "insert and secure the cable connector into its socket inside the device",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_477/plug_cables",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "tighten_radar_head_aviation_connector": {
+        "task_description": "Securely screw the aviation connector harness onto the radar head.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_435/tightly-screw-the-radar-head-aviation-connector-harness",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_515/back_battery_and_cover",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask2": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask2",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask3": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask3",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask4": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask4",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask4_ZS": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask4_ZS",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask5": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask5",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask5_ZS": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask5_ZS",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask6": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask6",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "back_battery_and_cover_subtask6_ZS": {
+        "task_description": "Install the black component into the center of the gray housing while stabilizing the housing with the other arm.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_477/back_battery_and_cover_subtask6_ZS",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "install_handle": {
+        "task_description": "Pick up the black handle with the right arm and press it onto the white back panel, holding it firmly in place. Pick up the two black screws one by one, place them into the left and right holes of the handle, and fasten each screw with the electric screwdriver.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "install_handle_subtask": {
+        "task_description": "Pick up the black handle with the right arm and press it onto the white back panel, holding it firmly in place. Pick up the two black screws one by one, place them into the left and right holes of the handle, and fasten each screw with the electric screwdriver.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_368/back_handle_1211",
+        "robot_platform": "tienyi_prod2",
+        "excluded_folders": []
+    },
+    "insert_chip_into_baseboard": {
+        "task_description": "Pick up the green base board and place it in the center of the table. Pick up the small chip module and insert it into the base board, then press it down firmly. Finally, place the assembled unit into the tray.",
+        "data_dir": "/media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2.5_dualArm-gripper-3cameras_50/insert_chip",
+        "robot_platform": "tienyi_prod2.5",
+        "excluded_folders": []
+    }
+}

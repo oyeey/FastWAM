@@ -1,0 +1,648 @@
+task: assemble_bearings
+task_description: assemble the metal ring onto the black circular part
+data_sources:
+  prod2_193:
+    data_dir: /media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings
+    excluded_folders:
+    - '1031'
+    - '1102'
+    - '1103'
+    - tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029
+    - tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030
+  prod2_193_ZS:
+    data_dir: /media/eai-rl/datasets/pilot_plant_data/raw_data/tienyi_prod2_dualArm-gripper-3cameras_193/assemble_bearings_ZS
+    excluded_folders: []
+updated_at: '2026-12-22T18:45:42'
+num_episodes: 118
+summary:
+  success:
+    total: 48
+    qc:
+      0: 36
+      3: 12
+  fail:
+    total: 70
+    qc:
+      0: 44
+      3: 26
+excluded_summary:
+  prod2_193:
+    '1031':
+      total: 0
+      success: 0
+      fail: 0
+      qc: {}
+    '1102':
+      total: 0
+      success: 0
+      fail: 0
+      qc: {}
+    '1103':
+      total: 0
+      success: 0
+      fail: 0
+      qc: {}
+    tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029:
+      total: 10
+      success: 10
+      fail: 0
+      qc:
+        3: 10
+    tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030:
+      total: 10
+      success: 10
+      fail: 0
+      qc:
+        3: 10
+  prod2_193_ZS: {}
+episodes:
+  ep-rbt00001902-261030162348-5000281-19c77b73:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162348-5000281-19c77b73
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162348-5000281-97d9c0d3:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162348-5000281-97d9c0d3
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162349-5000281-f5e68694:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162349-5000281-f5e68694
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162403-5000281-c3460731:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162403-5000281-c3460731
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162404-5000281-901f675d:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162404-5000281-901f675d
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162426-5000281-0fe22bd4:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162426-5000281-0fe22bd4
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162429-5000281-72fc325d:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162429-5000281-72fc325d
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162504-5000281-ef18e8c3:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162504-5000281-ef18e8c3
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162505-5000281-96fecb4e:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162505-5000281-96fecb4e
+    fail: true
+    qc: 3
+  ep-rbt00001902-261030162541-5000281-f4e8280d:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261029_fail/ri-rbt00001902/ep-rbt00001902-261030162541-5000281-f4e8280d
+    fail: true
+    qc: 3
+  ep-rbt00001902-261031021027-5000295-31d34020:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021027-5000295-31d34020
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021033-5000295-05bf57ca:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021033-5000295-05bf57ca
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021033-5000295-0db2eef0:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021033-5000295-0db2eef0
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021033-5000295-0eeb8573:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021033-5000295-0eeb8573
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021047-5000295-4b607672:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021047-5000295-4b607672
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021103-5000295-6cd4657a:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021103-5000295-6cd4657a
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021108-5000295-9dd07465:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021108-5000295-9dd07465
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021110-5000295-daa030fc:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021110-5000295-daa030fc
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021117-5000295-731e959d:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021117-5000295-731e959d
+    fail: true
+    qc: 0
+  ep-rbt00001902-261031021129-5000295-7ee1d8b9:
+    source: prod2_193
+    path: tienyi_prod2_dualArm-gripper-3cameras_193_assemble_bearings_20261030_fail/ri-rbt00001902/ep-rbt00001902-261031021129-5000295-7ee1d8b9
+    fail: true
+    qc: 0
+  ep-rbt00001902-261215233055-6003302-3c6eb8a5:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233055-6003302-3c6eb8a5
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233055-6003302-541d32d6:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233055-6003302-541d32d6
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233055-6003302-98758b6b:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233055-6003302-98758b6b
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233155-6003302-69b72df1:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233155-6003302-69b72df1
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233157-6003302-e9fc21c0:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233157-6003302-e9fc21c0
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233221-6003302-5a6eb084:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233221-6003302-5a6eb084
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233253-6003302-9944295d:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233253-6003302-9944295d
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233259-6003302-94a903e2:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233259-6003302-94a903e2
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233316-6003302-0b5055c0:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233316-6003302-0b5055c0
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233408-6003302-c019976f:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233408-6003302-c019976f
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233411-6003302-27373cb2:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233411-6003302-27373cb2
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233412-6003302-214c2d55:
+    source: prod2_193
+    path: 1215/TK-TIENYI-PROD2-261215-9VBHFR/ri-rbt00001902/ep-rbt00001902-261215233412-6003302-214c2d55
+    fail: false
+    qc: 3
+  ep-rbt00001902-261215233518-6003303-03ba44e2:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233518-6003303-03ba44e2
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233518-6003303-9fdd7dc7:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233518-6003303-9fdd7dc7
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233518-6003303-ff44c019:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233518-6003303-ff44c019
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233537-6003303-fdce44c6:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233537-6003303-fdce44c6
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233539-6003303-601cd3cf:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233539-6003303-601cd3cf
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233544-6003303-709d3ce6:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233544-6003303-709d3ce6
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233554-6003303-c96eadb5:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233554-6003303-c96eadb5
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233559-6003303-9221c5d0:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233559-6003303-9221c5d0
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233614-6003303-fa909db0:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233614-6003303-fa909db0
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233636-6003303-8ff23f43:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233636-6003303-8ff23f43
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233648-6003303-8b583ced:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233648-6003303-8b583ced
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233654-6003303-94e2d74e:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233654-6003303-94e2d74e
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233705-6003303-2652595c:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233705-6003303-2652595c
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233726-6003303-4c60985d:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233726-6003303-4c60985d
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233740-6003303-5eafdaec:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233740-6003303-5eafdaec
+    fail: true
+    qc: 3
+  ep-rbt00001902-261215233740-6003303-e069faea:
+    source: prod2_193
+    path: 1215_fail/TK-TIENYI-PROD2-261215-EZ45UX/ri-rbt00001902/ep-rbt00001902-261215233740-6003303-e069faea
+    fail: true
+    qc: 3
+  ep-rbt00001902-261221212643-6003499-0bc47aad:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221212643-6003499-0bc47aad
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221212643-6003499-545bec79:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221212643-6003499-545bec79
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221212643-6003499-ee213d0d:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221212643-6003499-ee213d0d
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221212921-6003499-fa4b9975:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221212921-6003499-fa4b9975
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221212922-6003499-8735fd16:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221212922-6003499-8735fd16
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213002-6003499-26cc2ec2:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213002-6003499-26cc2ec2
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213115-6003499-9faae469:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213115-6003499-9faae469
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213125-6003499-50a8cffb:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213125-6003499-50a8cffb
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213203-6003499-67da587a:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213203-6003499-67da587a
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213258-6003499-4946abed:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213258-6003499-4946abed
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213308-6003499-ea998eda:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213308-6003499-ea998eda
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213311-6003499-b3ff6e59:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213311-6003499-b3ff6e59
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213415-6003499-ad2572c4:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213415-6003499-ad2572c4
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213504-6003499-d80970d3:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213504-6003499-d80970d3
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213539-6003499-6ca10f50:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213539-6003499-6ca10f50
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213710-6003499-151c16f8:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213710-6003499-151c16f8
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213723-6003499-626c71c8:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213723-6003499-626c71c8
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213909-6003499-529b85b8:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213909-6003499-529b85b8
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213926-6003499-7802248f:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213926-6003499-7802248f
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221213931-6003499-fe9f2088:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221213931-6003499-fe9f2088
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214048-6003499-e76d5761:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214048-6003499-e76d5761
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214105-6003499-a83f6441:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214105-6003499-a83f6441
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214139-6003499-3fba3801:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214139-6003499-3fba3801
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214232-6003499-256d29a6:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214232-6003499-256d29a6
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214310-6003499-d617477c:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214310-6003499-d617477c
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214330-6003499-d3bf34cd:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214330-6003499-d3bf34cd
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214458-6003499-6e936cdb:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214458-6003499-6e936cdb
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214502-6003499-99c7c1a1:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214502-6003499-99c7c1a1
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214515-6003499-7c0fc616:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214515-6003499-7c0fc616
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214622-6003499-f631bad4:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214622-6003499-f631bad4
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214658-6003499-a200ddf1:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214658-6003499-a200ddf1
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214735-6003499-c28f0b26:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214735-6003499-c28f0b26
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214738-6003499-398e1278:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214738-6003499-398e1278
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214832-6003499-71735b84:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214832-6003499-71735b84
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221214949-6003499-8b222376:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221214949-6003499-8b222376
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221215002-6003499-cac1aa95:
+    source: prod2_193_ZS
+    path: 1221/TK-TIENYI-PROD2-261221-H2AZHL/ri-rbt00001902/ep-rbt00001902-261221215002-6003499-cac1aa95
+    fail: false
+    qc: 0
+  ep-rbt00001902-261221215144-6003500-fbc97fc9:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215144-6003500-fbc97fc9
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215147-6003500-ea6baead:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215147-6003500-ea6baead
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215147-6003500-feedac32:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215147-6003500-feedac32
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215214-6003500-a8cbe3f6:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215214-6003500-a8cbe3f6
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215240-6003500-44a12ac5:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215240-6003500-44a12ac5
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215313-6003500-9e3e6790:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215313-6003500-9e3e6790
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215329-6003500-8e23af0a:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215329-6003500-8e23af0a
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215428-6003500-2d371377:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215428-6003500-2d371377
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215438-6003500-5f9d6718:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215438-6003500-5f9d6718
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215507-6003500-315164ca:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215507-6003500-315164ca
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215516-6003500-d2ce6528:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215516-6003500-d2ce6528
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215523-6003500-1736a543:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215523-6003500-1736a543
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215534-6003500-6ab31d30:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215534-6003500-6ab31d30
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215605-6003500-e707c9d7:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215605-6003500-e707c9d7
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215621-6003500-6d752a37:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215621-6003500-6d752a37
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215705-6003500-992665fe:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215705-6003500-992665fe
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215731-6003500-dc8aabf4:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215731-6003500-dc8aabf4
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215755-6003500-59cbf6a8:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215755-6003500-59cbf6a8
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215813-6003500-c49466f3:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215813-6003500-c49466f3
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215816-6003500-6d1de807:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215816-6003500-6d1de807
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215849-6003500-65a3f82f:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215849-6003500-65a3f82f
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215851-6003500-3af34f12:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215851-6003500-3af34f12
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215924-6003500-3d401502:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215924-6003500-3d401502
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215944-6003500-fe11defd:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215944-6003500-fe11defd
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221215947-6003500-667aa5e7:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221215947-6003500-667aa5e7
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220023-6003500-2bd11229:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220023-6003500-2bd11229
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220051-6003500-bd7c86b5:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220051-6003500-bd7c86b5
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220113-6003500-744f704d:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220113-6003500-744f704d
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220145-6003500-95c29124:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220145-6003500-95c29124
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220219-6003500-0bc7724c:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220219-6003500-0bc7724c
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220238-6003500-b1a96063:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220238-6003500-b1a96063
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220249-6003500-cd1f311d:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220249-6003500-cd1f311d
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220319-6003500-98b17f93:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220319-6003500-98b17f93
+    fail: true
+    qc: 0
+  ep-rbt00001902-261221220334-6003500-d73434ac:
+    source: prod2_193_ZS
+    path: 1221_fail/TK-TIENYI-PROD2-261221-KKQQEG/ri-rbt00001902/ep-rbt00001902-261221220334-6003500-d73434ac
+    fail: true
+    qc: 0

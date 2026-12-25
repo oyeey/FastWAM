@@ -1,0 +1,99 @@
+{
+    "_notes": {
+        "说明": "每个任务的相机裁剪系数，转换脚本在解码图像后按此裁剪",
+        "格式": "[[y_start, y_end], [x_start, x_end]]，对应 img[y0:y1, x0:x1]，基于原始 640x480 图像",
+        "相机对应": "head=camera_head（prod2.5 为 camera_camera），left=camera_left，right=camera_right",
+        "默认值含义": "head 保留全幅 480x640；left/right 裁掉左右各 144/16 像素，得到 480x480 方形图"
+    },
+    "assemble_bearings": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "assemble_bearings_subtask1_first20s": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "press_fitting_of_head_plastic_bearing": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "press_fitting_of_head_plastic_bearing_subtask1_first20s": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "press_fitting_the_head_cross_roller_bearing": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "press_fitting_the_head_cross_roller_bearing_subtask1_first15s": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "tighten_radar_head_aviation_connector_cropped": {
+        "image_crop": {
+            "head": [[100, 480], [0, 640]],
+            "left": [[50, 380], [194, 574]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "back_battery_and_cover": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "back_battery_and_cover_subtask": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "install_handle": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "install_handle_subtask": {
+        "image_crop": {
+            "head": [[0, 480], [0, 640]],
+            "left": [[0, 480], [144, 624]],
+            "right": [[0, 480], [144, 624]]
+        }
+    },
+    "insert_chip_into_baseboard": {
+        "image_crop": {
+            "head": [[200, 380], [0, 440]],
+            "left": [[190, 330], [164, 604]],
+            "right": [[100, 480], [0, 624]]
+        }
+    },
+    "insert_chip_into_baseboard_test": {
+        "image_crop": {
+            "head": [[200, 380], [0, 440]],
+            "left": [[190, 330], [164, 604]],
+            "right": [[100, 480], [0, 624]]
+        }
+    }
+}
