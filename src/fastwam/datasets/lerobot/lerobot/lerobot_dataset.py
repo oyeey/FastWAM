@@ -49,9 +49,13 @@ from .datasets.utils import (
     create_empty_dataset_info,
     create_lerobot_dataset_card,
     embed_images,
+    downsample_episodes,
+    get_action_frames,
     get_delta_indices,
+    get_frame_step,
     get_episode_data_index,
     get_hf_features_from_features,
+    is_action_key,
     # get_safe_version,
     hf_transform_to_torch,
     is_valid_version,
@@ -341,6 +345,10 @@ class LeRobotDatasetMetadata:
 
 
 class LeRobotDataset(torch.utils.data.Dataset):
+    load_fps: int | None = None  # None = recorded fps
+    frame_step: int = 1
+    action_dataset: datasets.Dataset | None = None  # rows to read actions from, if not hf_dataset
+
     def __init__(
         self,
         repo_id: str,
@@ -355,6 +363,7 @@ class LeRobotDataset(torch.utils.data.Dataset):
         video_backend: str | None = None,
         video_codec: Literal["h264", "hevc", "libsvtav1", "h264_nvenc"] = "libsvtav1", 
         is_compute_episode_stats_image: bool = True,
+        load_fps: int | None = None,
     ):
         """
         2 modes are available for instantiating this class, depending on 2 different use cases:
@@ -498,6 +507,12 @@ class LeRobotDataset(torch.utils.data.Dataset):
             self.hf_dataset = self.load_hf_dataset()
 
         self.episode_data_index = get_episode_data_index(self.meta.episodes, self.episodes)
+        self.load_fps = load_fps
+        self.frame_step = get_frame_step(self.meta.fps, load_fps)
+        if self.frame_step > 1:
+            self.hf_dataset, self.action_dataset, self.episode_data_index = downsample_episodes(
+                self.hf_dataset, self.episode_data_index, self.frame_step
+            )
 
         # Setup delta_indices
         if self.delta_timestamps is not None:
@@ -626,8 +641,8 @@ class LeRobotDataset(torch.utils.data.Dataset):
 
     @property
     def fps(self) -> int:
-        """Frames per second used during data collection."""
-        return self.meta.fps
+        """Frames per second of the loaded frames (the recorded fps unless `load_fps` is set)."""
+        return self.load_fps or self.meta.fps
 
     @property
     def num_frames(self) -> int:
@@ -696,9 +711,11 @@ class LeRobotDataset(torch.utils.data.Dataset):
             if key not in self.meta.video_keys :
                 if 'images' in key and not self.during_training:
                     continue
-                q_idx_tuple = tuple(q_idx)
+                use_action_rows = self.action_dataset is not None and is_action_key(key)
+                q_idx_tuple = (use_action_rows, *q_idx)
                 if q_idx_tuple not in processed_indices:
-                    selected_data = self.hf_dataset.select(q_idx)
+                    source = self.action_dataset if use_action_rows else self.hf_dataset
+                    selected_data = source.select(q_idx)
                     index_to_selected[q_idx_tuple] = selected_data
                     processed_indices.add(q_idx_tuple)
                 else:
@@ -1085,6 +1102,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
         tolerances_s: dict | None = None,
         download_videos: bool = True,
         video_backend: str | None = None,
+        load_fps: int | None = None,
     ):
         super().__init__()
         self.dataset_dirs = dataset_dirs
@@ -1107,6 +1125,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
                     tolerance_s=self.tolerances_s[ds_name],
                     download_videos=download_videos,
                     video_backend=video_backend,
+                    load_fps=load_fps,
                 )
                 self._datasets.append(_dataset)
             except Exception as e:
@@ -1167,7 +1186,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
 
         NOTE: Fow now, this relies on a check in __init__ to make sure all sub-datasets have the same info.
         """
-        return self._datasets[0].meta.info["fps"]
+        return self._datasets[0].fps
 
     @property
     def video(self) -> bool:
@@ -1253,6 +1272,14 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
                             result_dict[col_name] = np_arr
                         else:
                             result_dict[col_name] = torch.from_numpy(np_arr)
+                # The file holds every recorded frame: apply the same downsampling as hf_dataset.
+                if dataset.frame_step > 1:
+                    frames = np.arange(0, table.num_rows, dataset.frame_step)
+                    action_frames = get_action_frames(frames, table.num_rows, dataset.frame_step)
+                    result_dict = {
+                        name: values[action_frames if is_action_key(name) else frames]
+                        for name, values in result_dict.items()
+                    }
                 return result_dict
             else:
                 episode_idx -= dataset.num_episodes

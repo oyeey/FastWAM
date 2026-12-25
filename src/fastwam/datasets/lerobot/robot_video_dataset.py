@@ -47,6 +47,7 @@ class RobotVideoDataset(torch.utils.data.Dataset):
         override_instruction: Optional[str] = None, # whether to hardcode a specific instruction for all samples, for debugging
         tolerance_s: Optional[float] = None,
         video_backend: Optional[str] = None,
+        load_fps: Optional[int] = None,
     ):
         self.lerobot_dataset = self.base_dataset_cls(
             dataset_dirs=dataset_dirs,
@@ -59,6 +60,7 @@ class RobotVideoDataset(torch.utils.data.Dataset):
             image_subsample_stride=action_video_freq_ratio,
             tolerance_s=tolerance_s,
             video_backend=video_backend,
+            load_fps=load_fps,
         )
     
         self.num_frames = num_frames

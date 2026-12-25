@@ -23,8 +23,11 @@ import torch
 
 from fastwam.datasets.lerobot.constants import HF_LEROBOT_HOME
 from fastwam.datasets.lerobot.lerobot.datasets.utils import (
+    downsample_episodes,
+    get_frame_step,
     get_hf_features_from_features,
     hf_transform_to_torch,
+    is_action_key,
 )
 from fastwam.datasets.lerobot.lerobot.datasets.video_utils import (
     VideoFrame,
@@ -142,6 +145,7 @@ class LeRobotDataset(torch.utils.data.Dataset):
         delta_timestamps: dict[str, list[float]] | None = None,
         tolerance_s: float = 1e-4,
         video_backend: str | None = None,
+        load_fps: int | None = None,
     ):
         super().__init__()
         self.repo_id = repo_id
@@ -157,6 +161,13 @@ class LeRobotDataset(torch.utils.data.Dataset):
         self.episodes = sorted(int(episode_idx) for episode_idx in selected_episodes)
         self.hf_dataset = self._load_hf_dataset()
         self.episode_data_index = _episode_data_index(self.meta.episodes, self.episodes)
+        self.load_fps = load_fps
+        self.action_dataset = self.hf_dataset
+        self.frame_step = get_frame_step(self.meta.fps, load_fps)
+        if self.frame_step > 1:
+            self.hf_dataset, self.action_dataset, self.episode_data_index = downsample_episodes(
+                self.hf_dataset, self.episode_data_index, self.frame_step
+            )
         self._episode_id_to_nested_id = {
             episode_id: nested_id for nested_id, episode_id in enumerate(self.episodes)
         }
@@ -185,7 +196,7 @@ class LeRobotDataset(torch.utils.data.Dataset):
 
     @property
     def fps(self) -> int:
-        return self.meta.fps
+        return self.load_fps or self.meta.fps
 
     @property
     def num_frames(self) -> int:
@@ -225,9 +236,11 @@ class LeRobotDataset(torch.utils.data.Dataset):
         for key, indices in query_indices.items():
             if key in self.meta.video_keys:
                 continue
-            cache_key = tuple(indices)
+            use_action_rows = self.frame_step > 1 and is_action_key(key)
+            cache_key = (use_action_rows, *indices)
             if cache_key not in selected_cache:
-                selected_cache[cache_key] = self.hf_dataset.select(indices)
+                source = self.action_dataset if use_action_rows else self.hf_dataset
+                selected_cache[cache_key] = source.select(indices)
             selected = selected_cache[cache_key]
             result[key] = torch.stack(list(selected[key]))
         return result
@@ -261,11 +274,12 @@ class LeRobotDataset(torch.utils.data.Dataset):
         start = int(self.episode_data_index["from"][nested_episode_index])
         end = int(self.episode_data_index["to"][nested_episode_index])
         selected = self.hf_dataset.select(range(start, end))
+        selected_actions = self.action_dataset.select(range(start, end))
         result = {}
         for key in self.meta.features:
             if key in self.meta.video_keys:
                 continue
-            values = list(selected[key])
+            values = list((selected_actions if is_action_key(key) else selected)[key])
             if values and isinstance(values[0], torch.Tensor):
                 result[key] = torch.stack(values)
             else:
@@ -311,6 +325,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
         delta_timestamps: dict[str, list[float]] | None = None,
         tolerances_s: dict[str, float] | None = None,
         video_backend: str | None = None,
+        load_fps: int | None = None,
     ):
         super().__init__()
         self.dataset_dirs = dataset_dirs
@@ -325,6 +340,7 @@ class MultiLeRobotDataset(torch.utils.data.Dataset):
                 delta_timestamps=delta_timestamps,
                 tolerance_s=tolerances_s[dataset_dir],
                 video_backend=video_backend,
+                load_fps=load_fps,
             )
             for dataset_dir in dataset_dirs
         ]

@@ -40,6 +40,7 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
         image_subsample_stride: int = 1,
         tolerance_s: Optional[float] = None,
         video_backend: Optional[str] = None,
+        load_fps: Optional[int] = None, # downsample episodes to this fps on load; None keeps the recorded fps
     ):
         assert len(dataset_dirs) > 0, "At least one dataset directory is required"
         assert past_action_size == 0
@@ -62,7 +63,8 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
 
         fps_list = [m.fps for m in metas]
         assert len(set(fps_list)) == 1, f"All dataset_dirs must have the same fps, got {fps_list}"
-        fps = fps_list[0]
+        # Everything below counts in loaded frames, so it runs at load_fps when that is set.
+        fps = load_fps or fps_list[0]
         
         self.global_sample_stride = global_sample_stride
 
@@ -118,6 +120,7 @@ class BaseLerobotDataset(torch.utils.data.Dataset):
             delta_timestamps=delta_timestamps,
             tolerances_s=tolerances_s,
             video_backend=video_backend,
+            load_fps=load_fps,
         )
         
         # HACK: lerobot 3.0 will fix this

@@ -652,6 +652,49 @@ def check_delta_timestamps(
     return True
 
 
+def get_frame_step(native_fps: int, load_fps: int | None) -> int:
+    """Number of native frames per loaded frame. `load_fps=None` keeps the native rate."""
+    if load_fps is None:
+        return 1
+    if load_fps <= 0 or native_fps % load_fps != 0:
+        raise ValueError(f"load_fps must be a positive divisor of the dataset fps {native_fps}, got {load_fps}")
+    return int(native_fps // load_fps)
+
+
+def is_action_key(key: str) -> bool:
+    return key == "action" or key.startswith("action.")
+
+
+def get_action_frames(frames: np.ndarray, end: int, step: int) -> np.ndarray:
+    """Native rows holding the actions of the kept `frames` of an episode that stops before row `end`.
+
+    action[t] is recorded as the absolute target of the next native frame t+1. After downsampling the next
+    frame is t+step, whose target is stored in row t+step-1. Not valid for delta actions, which would have
+    to be accumulated instead.
+    """
+    return np.minimum(frames + step - 1, end - 1)
+
+
+def downsample_episodes(
+    hf_dataset: datasets.Dataset, episode_data_index: dict[str, torch.Tensor], step: int
+) -> tuple[datasets.Dataset, datasets.Dataset, dict[str, torch.Tensor]]:
+    """Keep frames 0, step, 2*step, ... of every episode and rebuild the episode boundaries.
+
+    Returns the kept frames, the rows to read their actions from (see `get_action_frames`), and the new
+    episode boundaries. The `timestamp` column keeps its original values, so video frames are still decoded
+    at the right time.
+    """
+    starts, ends = episode_data_index["from"].tolist(), episode_data_index["to"].tolist()
+    kept = [np.arange(start, end, step) for start, end in zip(starts, ends, strict=True)]
+    action_rows = [get_action_frames(frames, end, step) for frames, end in zip(kept, ends, strict=True)]
+    cumulative = np.cumsum([len(frames) for frames in kept])
+    new_index = {
+        "from": torch.LongTensor(np.concatenate([[0], cumulative[:-1]])),
+        "to": torch.LongTensor(cumulative),
+    }
+    return hf_dataset.select(np.concatenate(kept)), hf_dataset.select(np.concatenate(action_rows)), new_index
+
+
 def get_delta_indices(delta_timestamps: dict[str, list[float]], fps: int) -> dict[str, list[int]]:
     delta_indices = {}
     for key, delta_ts in delta_timestamps.items():
