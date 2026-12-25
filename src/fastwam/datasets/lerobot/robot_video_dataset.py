@@ -115,7 +115,10 @@ class RobotVideoDataset(torch.utils.data.Dataset):
                 logger.info(f"Using dataset stats: {pretrained_norm_stats}")
                 if PartialState().is_main_process:
                     work_dir = misc.get_work_dir()
-                    save_dataset_stats_to_json(dataset_stats, os.path.join(work_dir, "dataset_stats.json"))
+                    dst_stats_path = os.path.join(work_dir, "dataset_stats.json")
+                    # Rewriting the file we just loaded would truncate it while other ranks are still reading it.
+                    if os.path.realpath(dst_stats_path) != os.path.realpath(pretrained_norm_stats):
+                        save_dataset_stats_to_json(dataset_stats, dst_stats_path)
 
             processor.set_normalizer_from_stats(dataset_stats)
             self.lerobot_dataset.set_processor(processor)
