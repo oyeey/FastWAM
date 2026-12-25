@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from typing import Dict, Any, Optional, List, Literal
 
 import torch
@@ -222,7 +223,7 @@ class FastWAMProcessor(BaseProcessor):
             
             # Apply transforms efficiently on the merged batch
             transforms = self.train_transforms if self.is_train else self.val_transforms
-            current_transforms = transforms[key] if isinstance(transforms, dict) else transforms
+            current_transforms = transforms[key] if isinstance(transforms, Mapping) else transforms
             for trans in current_transforms:
                 image = trans(image)
             
