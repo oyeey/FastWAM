@@ -31,6 +31,7 @@ extract_task_basename() {
 }
 
 TASK_BASENAME="train"
+TIENYI_TASK=""
 for ((i = 0; i < ${#EXTRA_ARGS[@]}; i++)); do
   arg="${EXTRA_ARGS[$i]}"
   case "${arg}" in
@@ -53,8 +54,14 @@ for ((i = 0; i < ${#EXTRA_ARGS[@]}; i++)); do
       cfg="${cfg%.yaml}"
       TASK_BASENAME="${cfg}"
       ;;
+    tienyi_task=*)
+      TIENYI_TASK="${arg#tienyi_task=}"
+      ;;
   esac
 done
+if [[ -n "${TIENYI_TASK}" ]]; then
+  TASK_BASENAME="${TIENYI_TASK}"
+fi
 
 if [[ -z "${RUN_ID:-}" ]]; then
   if (( NUM_MACHINES <= 1 )); then
@@ -107,10 +114,20 @@ fi
 
 echo "[launch] nproc_per_node=${NPROC_PER_NODE} num_machines=${NUM_MACHINES} machine_rank=${MACHINE_RANK} run_id=${RUN_ID}"
 
+
+export WANDB_API_KEY=ec823e8430ce0173424f920e06ef0912f473a7b5
+export WANDB__REQUIRE_LEGACY_SERVICE=TRUE
+export WANDB_INIT_TIMEOUT=180
+unset http_proxy
+unset https_proxy
+export http_proxy=http://192.168.48.6:23180 && export https_proxy=http://192.168.48.6:23180
+
+
 accelerate launch \
   --config_file scripts/accelerate_configs/accelerate_zero1_ds.yaml \
   --num_processes "${NPROC_PER_NODE}" \
   scripts/train.py \
   "output_dir=./runs/${TASK_BASENAME}/${RUN_ID}" \
   "wandb.name=${TASK_BASENAME}" \
+  "wandb.enabled=true" \
   "${EXTRA_ARGS[@]}"
