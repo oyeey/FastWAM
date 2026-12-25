@@ -1,0 +1,176 @@
+# robot 控制程序默认配置（提交到仓库）
+#
+# 结构：common 为机器人共用项，tasks.<任务名> 为任务特有项。
+# 本地覆盖：把要改的键复制到 config.yaml.local（同层级），程序启动时 deep-merge 覆盖本文件。
+# config.yaml.local 不提交（已 gitignore），适合放 server IP 等机器相关配置。
+
+common:
+  policy_server:
+    default: server1          # ensemble_servers=[] 时使用的默认 Server；列表非空时回合开始使用列表集成
+    server1:
+      host: 10.10.252.206         # TODO: 改成你的推理服务器 IP（也可用 config.yaml.local 覆盖）
+      port: 50050
+      type: fastwam           # Server 类型：fastwam（协议兼容 OpenPI websocket）
+      warmup: true            # 启动时连接并发送假观测预热；后台预热完成后才允许切换
+    # 可继续添加 server2～server9；数字键与名称一一对应，例如按 3 切换 server3
+    # server2:
+    #   host: 127.0.0.1         # 第二个模型对应的 Server，端口按实际启动配置修改
+    #   port: 50051
+    #   type: act
+    #   warmup: true
+
+  control:
+    fps: 30                   # 模型/采集帧率：决定 chunk 相邻动作的时间间隔，不随提速修改
+    servo_fps: 30             # 实际位姿指令频率；高于 fps 时对相邻预测插值，需控制器与通信链路支持
+    speed_factor: 1.0         # 轨迹时间缩放：1=原速，1.5=1.5 倍速；需启用 temporal_ensemble，建议从 1.2 逐步测试
+    slowdown_factor: 3        # 回合中按 t 降速：速度变为 speed_factor/倍数，再按恢复；0/1 = 关闭
+    keyboard_step_xyz: 0.005  # h 键盘接管：每次方向键平移对应手臂的基坐标系距离（米），姿态保持不变
+    action_type: abs          # 模型动作类型：abs（绝对 EE 位姿）；delta_ee 暂不支持，用了会报错
+    state_history: 0          # FastWAM 当前只用当前帧 16 维 quat state；须与服务端 metadata.state_history 一致
+    time_stride: 1            # 须与训练 TIME_STRIDE 一致；2=模型动作已按 2 原始帧压缩，speed_factor 仍保持 1
+    query_threshold: 1        # action buffer 低于该步数时触发新的推理查询
+    execute_steps: 0          # 每个 chunk 实际执行的步数：只保留 chunk 前 N 步（相对观测锚点），超出丢弃；0 = 执行完整 chunk（50 步）。需 > query_threshold + 飞行步数（≈推理耗时×fps），如 30 / 16
+    temporal_ensemble:        # ACT 风格时序集成；false = 原有 buffer 逻辑，true = 按全局 step 对齐并加权集成
+      enabled: false
+      ensemble_servers: []    # all=继承所有已配置 Server；[server1,server2]=仅集成子集；[]=仅默认 Server
+      query_mode: continuous  # continuous=上一次返回后立即查询；steps=每执行固定 tick 查询一次
+      query_interval_steps: 5 # steps 模式的查询间隔；推理慢于间隔时返回后立即查询
+      weight_temperature: 0.01 # 权重 exp(-temperature×预测年龄)；0=平均，越大越偏向新 chunk
+      apply_to_gripper: true  # true=夹爪参与加权集成；false=夹爪使用最新有效预测，其余维度照常集成
+      max_chunks: 50          # 最多保留的 chunk 数，超出丢弃最旧预测；开启后 query_threshold/blend_seconds 不生效
+    blend_seconds: 0          # 新 chunk 与旧轨迹末尾的线性混合时长（秒，仅位姿维；夹爪直通）——消除拼接阶跃，0=关闭
+    max_speed_xyz: 0.05       # 位置指令速度上限（米/秒）；演示 p99≈0.08m/s，拼接尖峰 0.3~0.5m/s，0=关闭
+    max_speed_rot_deg: 30     # 姿态指令速度上限（度/秒）；演示 p99≈83°/s，拼接尖峰 150~1000°/s，0=关闭
+    max_episode_seconds: 0    # 回合时长兜底（秒）；0 = 不限时，完全由 s/f 结束
+    auto_start_episodes: 0    # 复位后自动开始：0=等待 Enter；N>0=自动运行 N 回合后退出；-1=持续自动开始
+
+  robot:
+    robot_model: tienyi2.0    # 机型：tienyi2.0=tienyi_robot.py（xrocs）；tienyi2.5=tienyi25_robot.py（zmq_bridge）；--robot-model 可覆盖
+    station_config_path: ~/Documents/configuration-cosmos.toml   # xrocs 配置文件（仅 tienyi2.0）
+    # 以下仅 tienyi2.5 使用，注释值为代码默认值，按需在 config.yaml.local 中覆盖
+    # robot_ip: 192.168.41.2
+    # state_port: 5566
+    # action_port: 7020
+    # camera_port: null             # null=使用 RobotClient 默认行为
+    # eepose_frame: waist_yaw_link  # 末端位姿指令参考系，须与训练数据一致
+    # hz: 30.0                      # 复位插值下发频率
+    # teleop_hold_while_armed: true # 主臂上电对齐、等待 A 键期间机器人保持不动
+    # reset_separate: {enabled: false, lift: 0.12, spread: 0.10}  # 复位前先抬高并左右分开（米）
+    reset_duration: 3.0       # 关节插值复位时长（秒）
+    gripper_sleep: 0.2        # 两次夹爪指令最小间隔（秒）
+    close_gripper: false      # 复位后夹爪默认闭合（false=张开）
+    activate_controllers_on_reset: false   # 控制器未激活时是否在 reset 时自动激活
+    reach_tol_joint: 0.05       # 复位到位校验：每关节角误差阈值（rad），超过则报警不进入回合
+    teleop: false               # 同构臂（天梭主臂）人工接管开关，可用 --teleop/--no-teleop 覆盖
+    # 同构臂可选项（一般不用改）：teleop_freq: 30,
+    # teleop_config_path: null, teleop_skip_sync_check: false, teleop_toggle_pause: 2.0
+    # 绝对位姿安全盒（可选）：[x,y,z,roll,pitch,yaw] 下限/上限，按臂配置；null 表示不裁剪
+    abs_pose_limit_low: null      # 例: {left: [0.1,-0.5,0.0,-3.14,-3.14,-3.14], right: [...]}
+    abs_pose_limit_high: null
+
+  recording:
+    dir: episodes             # 录制输出目录（相对 robot/ 或绝对路径），按 success/fail 分子目录
+    jpeg_quality: 95          # 图像 JPEG 编码质量
+
+tasks:
+  assemble_bearings:
+    prompt: "assemble the metal ring onto the black circular part"
+    # 复位关节角（每臂 7 个，rad）。取自 success qc=2 episode 首帧；null = 原地复位
+    reset_joint:              # ep-rbt00001902-261101165321-6000064-fff7bccc
+      left: [0.48958, 0.18794, -0.23791, -2.38395, -1.41522, 0.26124, -0.08096]
+      right: [0.41679, -0.07871, 0.31302, -2.22626, 1.58746, 0.28933, 0.10087]
+    # 相机裁剪 [y0,y1],[x0,x1]（基于原始 640x480），与 data_convert 的 image_crop.json 一致
+    image_crop:
+      head: [[0, 480], [0, 640]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 480], [144, 624]]
+    # 自动结束识别：左臂 TCP y > left_y 且左夹爪张开（值 < gripper_open，0=张开 1=闭合），
+    # 连续保持 hold_seconds 秒（按连续 tick 数 × 当前控制频率换算）→ 自动按成功结束回合
+    auto_stop:
+      enabled: true
+      left_y: 0.4
+      gripper_open: 0.15
+      hold_seconds: 0.5
+
+  press_fitting_of_head_plastic_bearing:
+    prompt: "press the plastic bearing into the head assembly"
+    reset_joint:              # ep-rbt00002001-261101162725-6000062-704f6279
+      left: [0.40993, 0.10095, 0.09277, -2.35693, -1.23293, 0.00443, -0.38399]
+      #left: [0.56793, 0.10095, -0.30277, -2.11007, -1.46693, 0.23248, 0.23694]
+      #left: [0.38332, 0.07095, -0.06277, -1.98107, -1.37693, 0.09248, 0.03794]
+      right: [0.452, -0.10107, 0.21202, -2.05873, 1.57827, 0.23509, -0.14108]
+    image_crop:
+      head: [[0, 480], [0, 640]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 480], [144, 624]]
+    auto_stop:                # 同 assemble_bearings 的说明
+      enabled: true
+      left_y: 0.4
+      gripper_open: 0.7
+      hold_seconds: 0.5
+
+  press_fitting_the_head_cross_roller_bearing:
+    prompt: "Pick up the black motor cover and place it in the center of the table. Pick up the silver bearing, place it upright onto the cover, and press it into the hole. Then move the assembly into the press machine and press it firmly. Finally, place the pressed cover into the blue box on the right."
+    reset_joint:              # ep-rbt00001901-261031005246-5000292-307a84e4
+      left: [0.32583, 0.06594, 0.46067, -2.05358, -0.94606, -0.77388, -0.38325]
+      # right: [0.22037, -0.3689, 0.26204, -2.09312, 1.12558, -0.18323, 0.16749]
+      right: [0.37937, -0.18089, 0.14604, -2.11412, 1.43358, 0.04923, 0.24249]
+    image_crop:
+      head: [[0, 480], [0, 640]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 480], [144, 624]]
+    auto_stop:                # 同 assemble_bearings 的说明
+      enabled: true
+      left_y: 0.41
+      gripper_open: 0.7
+      hold_seconds: 0.5
+
+  plug_cables:
+    prompt: "insert and secure the cable connector into its socket inside the device"
+    reset_joint:              # ep-rbt00001903-261030152833-5000272-3de9d15a
+      left: [0.35442, 0.25884, -0.41576, -2.30791, -1.37339, -0.08115, -0.45895]
+      right: [1.23589, -2.16207, -1.15171, -1.78157, -0.26039, -0.14613, 0.40608]
+    image_crop:
+      head: [[160, 280], [260, 400]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 380], [144, 624]]
+
+  tighten_radar_head_aviation_connector_cropped:
+    prompt: "Securely screw the aviation connector harness onto the radar head."
+    reset_joint:              # ep-rbt00001808-261030152443-5000273-e3168d37
+      left: [0.77972, 0.09853, -0.18791, -2.37595, -1.6649, 0.14788, -0.0976]
+      right: [0.81267, -0.07363, -0.00414, -2.44319, 1.45075, 0.03175, 0.06571]
+    image_crop:
+      head: [[100, 480], [0, 640]]
+      left: [[50, 380], [194, 574]]
+      right: [[0, 480], [144, 624]]
+      
+  back_battery_and_cover:
+    prompt: "Install the black component into the center of the gray housing while stabilizing the housing with the other arm."
+    reset_joint:              # ep-rbt00002004-261031085955-5000300-c6b5135a
+      left: [0.41916, 0.12107, -0.23544, -2.13254, -1.63583, 0.29908, -0.02336]
+      right: [0.44972, -0.11972, 0.30542, -2.08797, 1.59791, 0.36336, -0.10097]
+    image_crop:
+      head: [[0, 480], [0, 640]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 480], [144, 624]]
+
+  install_handle:
+    prompt: "Pick up the black handle with the right arm and press it onto the white back panel, holding it firmly in place. Pick up the two black screws one by one, place them into the left and right holes of the handle, and fasten each screw with the electric screwdriver."
+    reset_joint:              # ep-rbt00001904-261031005541-5000298-a357823f
+      left: [0.62894, 0.20699, -0.43287, -2.30548, -1.87237, 0.45854, -0.16569]
+      right: [0.54099, -0.17924, 0.48352, -2.15932, 1.65437, 0.51191, 0.03485]
+    image_crop:
+      head: [[0, 480], [0, 640]]
+      left: [[0, 480], [144, 624]]
+      right: [[0, 480], [144, 624]]
+
+  insert_chip_into_baseboard:
+    prompt: "Pick up the green base board and place it in the center of the table. Pick up the small chip module and insert it into the base board, then press it down firmly. Finally, place the assembled unit into the tray."
+    reset_joint:              # ep-rbt00001905-261104001858-6000192-1e292973
+      left: [0.72607, 0.10327, 0.03516, -2.28853, -1.47399, 0.04451, 0.1288]
+      right: [0.29136, -0.83362, 0.61012, -2.20109, 1.28006, 0.18252, -0.16291] # 直接提供补充视角
+    image_crop:
+      head: [[200, 380], [0, 440]]
+      left: [[190, 330], [164, 604]]
+      right: [[100, 480], [0, 624]]

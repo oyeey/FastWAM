@@ -1,3 +1,7 @@
+"""
+启动方式
+python scripts/precompute_text_embeds.py task=tienyi tienyi_task=install_handle_subtask
+"""
 import hashlib
 import json
 import logging

@@ -9,6 +9,9 @@ runs
 runs/
 evaluate_results/
 .deepspeed*
+log/
+robot/episodes/
+robot/config.yaml.local
 
 volc/
 tests/
