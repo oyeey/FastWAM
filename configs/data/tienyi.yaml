@@ -1,0 +1,96 @@
+# Shared Tienyi dataset config. Per-task differences are only:
+#   - tienyi_task          -> dataset_dirs ./data/tienyi/${tienyi_task}
+#   - image_crop.json      -> camera crop boxes for that task
+image_crop: ${oc.load:scripts/data_convert/image_crop.json,${tienyi_task}.image_crop}
+
+train:
+  _target_: fastwam.datasets.lerobot.robot_video_dataset.RobotVideoDataset
+  dataset_dirs:
+    - ./data/tienyi/${tienyi_task}
+  shape_meta:
+    images:
+      - key: cam_high
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: cam_left_wrist
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+      - key: cam_right_wrist
+        raw_shape: [3, 480, 640]
+        shape: [3, 240, 320]
+    action:
+      - key: default
+        raw_shape: 20 # before transform
+        shape: 20 # after transform
+    state:
+      - key: default
+        raw_shape: 16 # before transform
+        shape: 16 # after transform
+  num_frames: 49
+  load_fps: 15 # 加载时降频到该帧率，之后所有操作都以此为准；动作目标也取该帧率的下一帧；须整除原始 fps(30)，null=不降频
+  global_sample_stride: 1 # 在 load_fps 基础上的采样间隔；真机 control.fps 须设为 load_fps/该值
+  action_video_freq_ratio: 4 # 48 action, 13 video frames
+  video_size: [384, 320] # final resize video
+  camera_key: null
+  val_set_proportion: 0.01
+  is_training_set: true
+  pretrained_norm_stats: null
+  skip_padding_as_possible: false
+  concat_multi_camera: "robotwin"
+  processor:
+    _target_: fastwam.datasets.lerobot.processors.fastwam_processor.FastWAMProcessor
+    shape_meta: ${data.train.shape_meta}
+    num_obs_steps: ${data.train.num_frames}
+    num_output_cameras: 3
+    action_output_dim: 20
+    proprio_output_dim: 16
+
+    action_state_transforms: null
+    use_stepwise_action_norm: False
+    norm_default_mode: "z-score"
+    norm_exception_mode: null
+
+    action_state_merger:
+      _target_: fastwam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign
+
+    train_transforms:
+      cam_high:
+        - _target_: fastwam.datasets.lerobot.transforms.image.Crop
+          crop: ${data.image_crop.head}
+        - _target_: fastwam.datasets.lerobot.transforms.image.ToTensor
+        - _target_: torchvision.transforms.Resize
+          size: [240, 320]
+      cam_left_wrist:
+        - _target_: fastwam.datasets.lerobot.transforms.image.Crop
+          crop: ${data.image_crop.left}
+        - _target_: fastwam.datasets.lerobot.transforms.image.ToTensor
+        - _target_: torchvision.transforms.Resize
+          size: [240, 320]
+      cam_right_wrist:
+        - _target_: fastwam.datasets.lerobot.transforms.image.Crop
+          crop: ${data.image_crop.right}
+        - _target_: fastwam.datasets.lerobot.transforms.image.ToTensor
+        - _target_: torchvision.transforms.Resize
+          size: [240, 320]
+    val_transforms: ${data.train.processor.train_transforms}
+  text_embedding_cache_dir: ./data/text_embeds_cache/tienyi
+  context_len: 128
+
+val:
+  _target_: ${data.train._target_}
+  dataset_dirs: ${data.train.dataset_dirs}
+  shape_meta: ${data.train.shape_meta}
+  num_frames: ${data.train.num_frames}
+  load_fps: ${data.train.load_fps}
+  global_sample_stride: ${data.train.global_sample_stride}
+  action_video_freq_ratio: ${data.train.action_video_freq_ratio}
+  video_size: ${data.train.video_size}
+  camera_key: ${data.train.camera_key}
+  val_set_proportion: ${data.train.val_set_proportion}
+  is_training_set: false
+  pretrained_norm_stats: ${data.train.pretrained_norm_stats}
+  skip_padding_as_possible: ${data.train.skip_padding_as_possible}
+  concat_multi_camera: ${data.train.concat_multi_camera}
+  processor: ${data.train.processor}
+  text_embedding_cache_dir: ${data.train.text_embedding_cache_dir}
+  context_len: ${data.train.context_len}
