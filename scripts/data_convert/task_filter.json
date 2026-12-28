@@ -72,6 +72,13 @@
             "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_134/press-fitting_the_head_cross_roller_bearing_subtask1"
         ]
     },
+    "back_battery_and_cover":{
+        "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/back_battery_and_cover/success_abs/conversion_meta.json",
+        "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/back_battery_and_cover/success_abs",
+        "h5_roots": [
+            "/media/eai-rl/datasets/pilot_plant_data/raw_data_all/tienyi_prod2_dualArm-gripper-3cameras_515/back_battery_and_cover"
+        ]
+    },
     "press_fitting_the_head_cross_roller_bearing_subtask1_first15s":{
         "conversion_meta": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing_subtask1/success_abs/conversion_meta.json",
         "lerobot_dir": "/media/eai-rl/members/joye.chen/openpi/dataset/press_fitting_the_head_cross_roller_bearing_subtask1_first15s/success_abs",
